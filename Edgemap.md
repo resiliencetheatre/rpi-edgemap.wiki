@@ -65,7 +65,7 @@ Bellow are summarized some targeted features. Most of these are present and impl
 * cotsim - CoT simulation tool to feed CoT server with location data
 * highrate - High rate target simulation tool (GPX → CSV → webSocket)
 
-# Resilience
+## Resilience
 
 * How to create local and offline mbtiles from OSM data
 * Minimize network attribution by being 'localhost' as much as possible
@@ -74,4 +74,37 @@ Bellow are summarized some targeted features. Most of these are present and impl
 * Avoid vendor lock, kill switches & commercial traps
 * Be [Executive Order (EO) 14028](https://www.whitehouse.gov/briefing-room/presidential-actions/2021/05/12/executive-order-on-improving-the-nations-cybersecurity/) compliant
  
+
+# EdgeMap resilience
+
+EdgeMap is created as an resilience example, where your Operating System image is created from source code which you have at hand. Buildroot build can be kept offline and on premises, supporing your mission critical deployment tasks in any situation. This same approach can be used with OSM map data creation, where mbtiles are produced 'on prem' as well. This makes it possible to have security of supply and resilience for solution to be available in any circumstances.
+
+With this approach we can be [Executive Order (EO) 14028](https://www.whitehouse.gov/briefing-room/presidential-actions/2021/05/12/executive-order-on-improving-the-nations-cybersecurity/) compliant and produce SBOM automatically on build:
+
+![rpi-edgemap-front-page](https://github.com/resiliencetheatre/rpi-edgemap/assets/106636327/a13cf552-aaa2-4051-8568-98eb07f911b0)
+
+# Typical use cases
+
+EdgeMap can be deployed for fast prototyping or product development. It's main purpose is to offer understandable & working codebase for sensor developers, communication engineers and other groups who just like to have decent spatial illustration for their work.
+
+You might use EdgeMap with CivTAK android software to experiment CoT message delivery for TAKY CoT server and make 'curlcot' to read those messages for EdgeMap visualization. Equally you can deploy totally off the grid capability with EdgeMap for your MANET/MESH or Private LTE segment - so no more that LTE router to provide gateway for Google maps.
+
+Experimenting highrate navigation solutions with EdgeMap allows you to check your highly manoeuvrable asset visualization on map with 10/20 Hz update rate. Integrate your Drone highrate GPS to EdgeMap and enjoy 20x more frequent updates of drone position. Correlate fast rate navigation solution with low latency video delivery with synchronized map visualization. 
+
+![edge-with-networks](https://github.com/resiliencetheatre/rpi-edgemap/assets/106636327/f2a4664f-85fb-4f22-bbce-0c2785ba9642)
+
+Edge Computing capability for different networks and applications. You can deploy solution to SATCOM for global access or in mobile delivery in Private or public LTE networks. Raspberry Pi4 image contains also [MACSEC layer2 encryption](https://resilience-theatre.com/wiki/doku.php?id=macsec:introduction), making it suitable for network piggybacking. You can deploy your covert team inside Hotel WIFI with Layer2 encryption and evade all IP layer monitoring solutions and minimize traceability. Since this solution keeps all data local, it's perfect match for low bandwidth custom radio solutions & denied areas. You can bridge message delivery over LORA and enjoy rich presentation by locally stored map data and application functionality. If you choose to go full blown tactical networks, presented solution gives you also application dominance with tactical networks operating globally in harsh conditions. No more VPN peoples or IT department excuses.
+
+Please note that this UI is not complete 'ATAK alternative' and not by any means production ready solution. However, it proves that rich spatial applications can be built to small scale and deployed to most demanding environments - where big tech provided solutions often fails to deliver.
+
+# Technical details
+
+Illustration of components running on demonstration firmware on RaspberryPi4.
+
+* apache & php with EdgeMap UI
+* Taky - CoT server
+* Simulation sources
+* gwsocket as simple websocket server
+
+![edgemap-details](https://github.com/resiliencetheatre/rpi-edgemap/assets/106636327/16ca0ca7-f267-4823-9715-f018de88ed7a)
 
