@@ -108,3 +108,6 @@ Illustration of components running on demonstration firmware on RaspberryPi4.
 
 ![edgemap-details](https://github.com/resiliencetheatre/rpi-edgemap/assets/106636327/16ca0ca7-f267-4823-9715-f018de88ed7a)
 
+# Demo video
+
+* [Demo video](https://youtu.be/H_FkMLY24lM)
